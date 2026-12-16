@@ -90,4 +90,8 @@ Cradle only submits a single request at a time to a custom predictor instance, a
 the custom predictor does not need to support concurrent requests. However, while a
 request is pending, it might connect to the server without making a request to probe
 for its liveness/existence. A request must be responded to within a duration of 5 minutes,
-and the predictor's `batch_size` should be tuned so this is achieved.
+and the predictor's `batch_size` should be tuned so this is achieved. Even when
+this timeout is met, keep in mind that in practice Cradle will score thousands of
+sequences with the custom predictor in a given generation, so the time spent per
+sequence should remain reasonable: less than a minute per sequence is a good rule of thumb
+(Cradle can further optimize with horizontal scaling).
